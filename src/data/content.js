@@ -1,5 +1,3 @@
-// src/data/content.js
-
 export const navLinks = [
     { id: "about", label: "About" },
     { id: "services", label: "Services" },
@@ -12,7 +10,7 @@ export const navLinks = [
   export const heroContent = {
     headline: "Building Scalable Digital Solutions with React & Django",
     name: "Samuel Muigai",
-    title: "Samuel Muigai | Full-Stack Software Engineer",
+    title: "Samuel Muigai | Full-Stack Software Developer",
     email: "kabochakiongo@gmail.com"
   };
   
@@ -52,7 +50,7 @@ export const navLinks = [
     {
       role: "Software Developer",
       company: "Lawyers for Animal Protection in Africa",
-      date: "05/2025 - Present",
+      date: "05/2025 - 11/2025",
       description: "Spearheading the development of dynamic user interfaces using React and Tailwind CSS. optimizing application performance and ensuring cross-browser compatibility. Collaborating directly with stakeholders to translate complex requirements into deployable technical solutions.",
     },
     {
@@ -63,44 +61,28 @@ export const navLinks = [
     },
   ];
   
-  // FEATURED GITHUB REPOS
+  // UPDATED PROJECTS LIST
   export const projects = [
     {
       title: "emergency-response-system",
-      desc: "A robust platform built with Django to manage real-time emergency alerts and improve community safety through secure data handling.",
+      desc: "A real-time emergency alert platform built with Django. Features secure data handling, user-friendly interfaces, and improved accessibility to emergency services.",
       language: "Python",
-      color: "blue", // Options: blue, yellow, purple, orange
+      color: "blue", 
       stars: 12,
       forks: 4,
-      link: "https://github.com/Muigai-Kiongo/emergency-response-system" // Hypothetical link
+      link: "https://github.com/Muigai-Kiongo/ERS" 
     },
     {
       title: "portfolio",
-      desc: "My personal portfolio website built with React, Vite, and Tailwind CSS v4. Features a matte dark theme and custom animations.",
-      language: "React",
-      color: "cyan",
-      stars: 8,
-      forks: 2,
-      link: "https://github.com/Muigai-Kiongo/portfolio"
-    },
-    {
-      title: "django-rest-api-template",
-      desc: "A scalable boilerplate for building RESTful APIs with Django REST Framework, including JWT authentication and Docker support.",
-      language: "Python",
-      color: "yellow",
-      stars: 24,
-      forks: 10,
-      link: "https://github.com/Muigai-Kiongo"
-    },
-    {
-      title: "animal-protection-frontend",
-      desc: "Dynamic user interface for the Lawyers for Animal Protection initiative, focusing on accessibility and responsive design.",
+      desc: "My professional portfolio built with React, Vite, and Tailwind CSS v4. Features a matte dark theme, custom animations, and GitHub-style project cards.",
       language: "JavaScript",
-      color: "yellow",
+      color: "yellow", 
       stars: 5,
       forks: 1,
-      link: "https://github.com/Muigai-Kiongo"
-    }
+      link: "https://github.com/Muigai-Kiongo/portfolio"
+    },
+    
+    
   ];
   
   export const contactInfo = {
