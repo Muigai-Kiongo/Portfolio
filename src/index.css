@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- 1. Define Our "Matte Dark" Palette --- */
+  --color-primary: #ea580c;    /* Your Signature Orange */
+  --color-background: #0f172a; /* Deep Matte Slate (Main BG) */
+  --color-surface: #1e293b;    /* Lighter Slate (Card BG) */
+  --color-text: #f1f5f9;       /* Soft White (Main Text) */
+  --color-muted: #94a3b8;      /* Muted Gray (Secondary Text) */
+
+  /* --- 2. Define Custom Animations --- */
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+  --animate-slide-up: slideUp 0.8s ease-out forwards;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* --- 3. Global Styles --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Apply the variables we just defined */
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: 'Inter', sans-serif; /* Ensure you have the font link in index.html */
+}
+
+/* Optional: "Hacker" Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background); 
+}
+::-webkit-scrollbar-thumb {
+  background: #334155; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary); 
+}
