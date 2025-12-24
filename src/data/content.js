@@ -14,7 +14,7 @@ export const navLinks = [
     email: "kabochakiongo@gmail.com"
   };
   
-  export const aboutContent = `I am a Full-Stack Software Engineer dedicated to building robust, user-centric web applications. With specialized expertise in the React ecosystem and Django framework, I bridge the gap between complex backend logic and intuitive frontend design. My approach combines clean architecture, test-driven development (TDD), and agile methodologies to deliver software that is not only functional but scalable and secure.`;
+  export const aboutContent = `I am a Full-Stack Software Developer dedicated to building robust, user-centric web applications. With specialized expertise in the React ecosystem and Django framework, I bridge the gap between complex backend logic and intuitive frontend design. My approach combines clean architecture, test-driven development (TDD), and agile methodologies to deliver software that is not only functional but scalable and secure.`;
   
   export const services = [
     {
@@ -40,10 +40,10 @@ export const navLinks = [
   ];
   
   export const skills = {
-    "Frontend Engineering": "React.js, Redux, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Material UI",
+    "Frontend Engineering": "React.js, JavaScript, HTML5, CSS3, Tailwind CSS, Material UI",
     "Backend Architecture": "Django, Django REST Framework, Python, Authentication (JWT/OAuth)",
-    "Database & DevOps": "PostgreSQL, SQLite, Docker, CI/CD Concepts, Git, GitHub",
-    "Tools & Workflow": "VS Code, Postman, Agile/Scrum, Unit Testing (PyTest/Jest), Linux",
+    "Database & DevOps": "PostgreSQL, SQLite, Docker, Git, GitHub",
+    "Tools & Workflow": "VS Code, Postman, Agile/Scrum, Unit Testing, Linux",
   };
   
   export const experience = [
@@ -57,11 +57,10 @@ export const navLinks = [
       role: "Freelance Software Engineer",
       company: "Self-Employed",
       date: "10/2024 - Present",
-      description: "Delivering custom web solutions for diverse clients with a 95% satisfaction rate. Managing the full SDLC from requirement gathering to deployment and post-launch support, ensuring all deliverables meet strict quality and timeline standards.",
+      description: "Delivering custom web solutions for diverse clients. Managing the full SDLC from requirement gathering to deployment and post-launch support, ensuring all deliverables meet strict quality and timeline standards.",
     },
   ];
   
-  // UPDATED PROJECTS LIST
   export const projects = [
     {
       title: "emergency-response-system",

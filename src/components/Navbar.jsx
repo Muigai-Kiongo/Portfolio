@@ -4,9 +4,30 @@ import { navLinks } from '../data/content';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => {
+      // 1. Handle Background Blur on Scroll
+      setScrolled(window.scrollY > 50);
+
+      // 2. Handle Active Section Highlighting
+      // We check which section is currently near the top of the viewport
+      const currentSection = navLinks.find(link => {
+        const element = document.getElementById(link.id);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          // If the top of the section is within the top third of the viewport
+          return rect.top <= 150 && rect.bottom >= 150;
+        }
+        return false;
+      });
+
+      if (currentSection) {
+        setActiveSection(currentSection.id);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -20,8 +41,8 @@ const Navbar = () => {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-5 flex justify-between items-center">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
+        {/* Logo - Scrolls to Top */}
+        <a href="#hero" className="flex items-center gap-2 group">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold shadow-lg shadow-primary/20 group-hover:rotate-12 transition-transform duration-300">
             SM
           </div>
@@ -34,16 +55,24 @@ const Navbar = () => {
             <li key={link.id}>
               <a 
                 href={`#${link.id}`} 
-                className="text-sm font-medium text-muted hover:text-primary transition-colors duration-300"
+                className={`text-sm font-medium transition-colors duration-300 relative group ${
+                  activeSection === link.id ? 'text-primary' : 'text-muted hover:text-primary'
+                }`}
               >
                 {link.label}
+                {/* Active Dot Indicator */}
+                <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full transition-all duration-300 ${
+                  activeSection === link.id ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+                }`}></span>
               </a>
             </li>
           ))}
           <li>
             <a 
               href="/resume.pdf" 
-              className="px-5 py-2 bg-surface border border-white/10 rounded-full text-sm font-bold text-text hover:border-primary hover:text-primary transition-all duration-300"
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-5 py-2 bg-surface border border-white/10 rounded-full text-sm font-bold text-text hover:border-primary hover:text-primary transition-all duration-300 shadow-sm"
             >
               Resume
             </a>
@@ -54,10 +83,11 @@ const Navbar = () => {
         <button 
           className="md:hidden flex flex-col gap-1.5 z-50 group" 
           onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle Menu"
         >
-          <span className={`h-0.5 w-6 bg-text transition-all ${isOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-          <span className={`h-0.5 w-6 bg-text transition-all ${isOpen ? 'opacity-0' : ''}`}></span>
-          <span className={`h-0.5 w-6 bg-text transition-all ${isOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+          <span className={`h-0.5 w-6 bg-text transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2 bg-primary' : ''}`}></span>
+          <span className={`h-0.5 w-6 bg-text transition-all duration-300 ${isOpen ? 'opacity-0' : ''}`}></span>
+          <span className={`h-0.5 w-6 bg-text transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2 bg-primary' : ''}`}></span>
         </button>
 
         {/* Mobile Overlay */}
@@ -66,12 +96,25 @@ const Navbar = () => {
             <a 
               key={link.id}
               href={`#${link.id}`} 
-              className="text-2xl font-bold text-text hover:text-primary transition-colors"
+              className={`text-2xl font-bold transition-colors ${
+                activeSection === link.id ? 'text-primary' : 'text-text hover:text-primary'
+              }`}
               onClick={() => setIsOpen(false)}
             >
               {link.label}
             </a>
           ))}
+          
+          {/* Mobile Resume Button */}
+          <a 
+            href="/resume.pdf" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="mt-4 px-8 py-3 bg-primary text-white font-bold rounded-lg shadow-lg shadow-primary/25"
+            onClick={() => setIsOpen(false)}
+          >
+            Download Resume
+          </a>
         </div>
       </nav>
     </header>
