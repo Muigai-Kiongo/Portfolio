@@ -1,4 +1,4 @@
-# Samuel Muigai | Professional Portfolio v2
+# Samuel Muigai | Professional Portfolio 
 
 ![Portfolio Preview](public/portfolio.png) 
 A high-performance, responsive personal portfolio website built with **React**, **Vite**, and the cutting-edge **Tailwind CSS v4**. 
